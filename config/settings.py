@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'REDACTED_DJANGO_SECRET_KEY'
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -79,7 +79,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'fridge_db',  # 위에서 만든 DB 이름
         'USER': 'admin',  # MySQL 사용자 이름
-        'PASSWORD': 'REDACTED_DB_PASSWORD',  # 비밀번호
+        'PASSWORD': os.environ.get("DB_PASSWORD", ""),  # 비밀번호
         'HOST': 'localhost',  # 대부분 이거 그대로
         'PORT': '3306',       # MySQL 기본 포트
     }

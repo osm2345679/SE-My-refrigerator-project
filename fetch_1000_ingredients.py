@@ -1,9 +1,10 @@
+import os
 import requests
 import xml.etree.ElementTree as ET
 import pandas as pd
 import time
 
-API_KEY = "REDACTED_API_KEY"
+API_KEY = os.environ.get("FOOD_API_KEY", "")
 API_URL = "http://apis.data.go.kr/1390802/AgriFood/FdFoodImage/getKoreanFoodFdFoodImageList"
 
 def fetch_food_data_xml(start_page=149, page_interval=1, count=20, page_size=20):
@@ -22,7 +23,7 @@ def fetch_food_data_xml(start_page=149, page_interval=1, count=20, page_size=20)
 
         try:
             res = requests.get(API_URL, params=params, timeout=60)
-            print(f"📡 Page {page} 요청 중... URL: {res.url}")
+            print(f"📡 Page {page} 요청 완료 (HTTP {res.status_code})")
 
             root = ET.fromstring(res.content)
             items = root.findall(".//item")
@@ -58,7 +59,7 @@ def fetch_food_data_xml(start_page=149, page_interval=1, count=20, page_size=20)
             time.sleep(0.5)
 
         except Exception as e:
-            print(f"❌ Page {page} 오류: {e}")
+            print(f"❌ Page {page} 오류: {type(e).__name__}")
             continue
 
     return all_items
